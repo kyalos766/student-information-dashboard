@@ -1,0 +1,1 @@
+import{j as i,C as a}from"./index-BnaT5imK.js";function n({status:e}){const o=e?.toLowerCase(),s={active:"success",paid:"success",high:"error",medium:"warning",low:"info",inactive:"default","on leave":"warning"};return i.jsx(a,{label:e,color:s[o]||"default",size:"small"})}export{n as S};
