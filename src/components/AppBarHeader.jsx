@@ -9,12 +9,18 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
+  Chip,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import { useState } from "react";
+import SchoolIcon from "@mui/icons-material/School";
+import { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import AuthContext from "../context/AuthContext";
 
 export default function AppBarHeader({ onMenuClick }) {
   const [openDialog, setOpenDialog] = useState(false);
+  const { logout } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   const handleLogoutClick = () => {
     setOpenDialog(true);
@@ -22,9 +28,8 @@ export default function AppBarHeader({ onMenuClick }) {
 
   const handleConfirmLogout = () => {
     setOpenDialog(false);
-    // Redirect to home or login page
-    window.location.href = "/";
-    // Later, integrate with authentication system
+    logout();
+    navigate("/login", { replace: true });
   };
 
   const handleCancelLogout = () => {
@@ -33,9 +38,8 @@ export default function AppBarHeader({ onMenuClick }) {
 
   return (
     <>
-      <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}>
+      <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: "#0f172a" }}>
         <Toolbar>
-          {/* Hamburger menu button */}
           <IconButton
             color="inherit"
             edge="start"
@@ -45,24 +49,22 @@ export default function AppBarHeader({ onMenuClick }) {
             <MenuIcon />
           </IconButton>
 
-          {/* Title */}
-          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>
+          <SchoolIcon sx={{ mr: 1.5 }} />
+          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1, fontWeight: 800 }}>
             Student Information Dashboard
           </Typography>
-
-          {/* Logout button */}
+          <Chip label="School Admin" color="primary" variant="outlined" size="small" sx={{ mr: 1.5, color: "#ffffff", borderColor: "rgba(255,255,255,0.6)" }} />
           <Button color="inherit" onClick={handleLogoutClick}>
             Logout
           </Button>
         </Toolbar>
       </AppBar>
 
-      {/* Confirmation Dialog */}
       <Dialog open={openDialog} onClose={handleCancelLogout}>
         <DialogTitle>Confirm Logout</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Are you sure you want to log out of the system?
+            Are you sure you want to log out of the school admin system?
           </DialogContentText>
         </DialogContent>
         <DialogActions>

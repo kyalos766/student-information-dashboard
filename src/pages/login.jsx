@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   Container,
   TextField,
@@ -8,20 +8,20 @@ import {
   Paper,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import AuthContext from "../context/AuthContext";
 
 export default function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login } = useContext(AuthContext);
 
   const handleLogin = (e) => {
     e.preventDefault();
 
     if (username === "admin" && password === "admin") {
-      login(); // set authenticated
-      navigate("/"); // redirect to dashboard
+      login();
+      navigate("/");
     } else {
       alert("Invalid credentials. Try admin/admin.");
     }

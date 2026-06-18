@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third-Party Integrations - Student Information Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1a202c;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            overflow: auto;
+        }
+        
+        canvas {
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-secondary {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .btn-secondary:hover {
+            background: #edf2f7;
+            border-color: #667eea;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Third-Party Integrations</h1>
+        <p class="subtitle">Student Information Dashboard - System Architecture</p>
+        
+        <div id="canvasContainer" class="canvas-wrapper"></div>
+        
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="downloadImage(1)">Download as PNG</button>
+            <button class="btn btn-secondary" onclick="downloadImage(2)">Download High Resolution (2x)</button>
+        </div>
+    </div>
+
+    <script>
+        const integrations = [
+            {
+                name: 'React Router DOM',
+                version: 'v7',
+                icon: 'R',
+                color: '#61DAFB',
+                description: 'Client-side routing & navigation',
+                category: 'Routing'
+            },
+            {
+                name: 'Material-UI',
+                version: 'v7',
+                icon: 'M',
+                color: '#0081CB',
+                description: 'Component library & theming',
+                category: 'UI Framework'
+            },
+            {
+                name: 'Chart.js',
+                version: 'v4',
+                icon: 'C',
+                color: '#FF6384',
+                description: 'Data visualization & analytics',
+                category: 'Analytics'
+            },
+            {
+                name: 'React ChartJS-2',
+                version: 'v5',
+                icon: 'R2',
+                color: '#2554C7',
+                description: 'React wrapper for Chart.js',
+                category: 'Analytics'
+            },
+            {
+                name: 'jsPDF',
+                version: 'v4',
+                icon: 'J',
+                color: '#E73C34',
+                description: 'PDF document generation',
+                category: 'Reporting'
+            },
+            {
+                name: 'jsPDF AutoTable',
+                version: 'v5',
+                icon: 'A',
+                color: '#F49600',
+                description: 'Table generation for PDFs',
+                category: 'Reporting'
+            },
+            {
+                name: 'Vite',
+                version: 'v7',
+                icon: 'V',
+                color: '#646CFF',
+                description: 'Build tool & dev server',
+                category: 'Tooling'
+            }
+        ];
+
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function drawDiagram(scale) {
+            const baseWidth = 1200;
+            const baseHeight = 800;
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = baseWidth * scale;
+            canvas.height = baseHeight * scale;
+            canvas.style.width = baseWidth * scale + 'px';
+            canvas.style.height = baseHeight * scale + 'px';
+            
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            
+            const gradient = ctx.createLinearGradient(0, 0, baseWidth, baseHeight);
+            gradient.addColorStop(0, '#f8fafc');
+            gradient.addColorStop(1, '#e2e8f0');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, baseWidth, baseHeight);
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.1)';
+            ctx.shadowBlur = 20;
+            ctx.shadowOffsetY = 10;
+            drawRoundedRect(ctx, 40, 40, baseWidth - 80, baseHeight - 80, 20);
+            ctx.fill();
+            ctx.shadowColor = 'transparent';
+            
+            ctx.fillStyle = '#1a202c';
+            ctx.font = 'bold 32px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Student Information Dashboard', baseWidth / 2, 90);
+            ctx.fillText('Third-Party Integrations & Architecture', baseWidth / 2, 125);
+            
+            ctx.fillStyle = '#718096';
+            ctx.font = '14px Arial, sans-serif';
+            ctx.fillText('Powered by modern web technologies', baseWidth / 2, 150);
+            
+            const centerX = baseWidth / 2;
+            const centerY = baseHeight / 2 + 40;
+            
+            const appGradient = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, 100);
+            appGradient.addColorStop(0, '#667eea');
+            appGradient.addColorStop(1, '#764ba2');
+            
+            ctx.fillStyle = appGradient;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 95, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 20px Arial, sans-serif';
+            ctx.fillText('SID', centerX, centerY - 5);
+            ctx.font = '12px Arial, sans-serif';
+            ctx.fillText('System', centerX, centerY + 15);
+            
+            const connectionPoints = [];
+            const radius = 280;
+            const totalIntegrations = integrations.length;
+            
+            for (let i = 0; i < totalIntegrations; i++) {
+                const angle = (i / totalIntegrations) * Math.PI * 2 - Math.PI / 2;
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+                connectionPoints.push({ x, y, integration: integrations[i] });
+                
+                ctx.strokeStyle = integrations[i].color + '40';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                
+                const cpX = (centerX + x) / 2;
+                const cpY = (centerY + y) / 2;
+                
+                ctx.quadraticCurveTo(cpX, cpY, x, y);
+                ctx.stroke();
+            }
+            ctx.setLineDash([]);
+            
+            connectionPoints.forEach(point => {
+                const boxWidth = 220;
+                const boxHeight = 90;
+                const x = point.x - boxWidth / 2;
+                const y = point.y - boxHeight / 2;
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.08)';
+                ctx.shadowBlur = 10;
+                ctx.shadowOffsetY = 4;
+                drawRoundedRect(ctx, x, y, boxWidth, boxHeight, 12);
+                ctx.fill();
+                ctx.shadowColor = 'transparent';
+                
+                const borderGradient = ctx.createLinearGradient(x, y, x + boxWidth, y + boxHeight);
+                borderGradient.addColorStop(0, point.integration.color);
+                borderGradient.addColorStop(1, point.integration.color + '80');
+                ctx.strokeStyle = borderGradient;
+                ctx.lineWidth = 3;
+                drawRoundedRect(ctx, x, y, boxWidth, boxHeight, 12);
+                ctx.stroke();
+                
+                ctx.fillStyle = point.integration.color;
+                ctx.font = 'bold 18px Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(point.integration.icon, point.x, y + 30);
+                
+                ctx.fillStyle = '#2d3748';
+                ctx.font = 'bold 13px Arial, sans-serif';
+                ctx.fillText(point.integration.name, point.x, y + 55);
+                
+                ctx.fillStyle = '#718096';
+                ctx.font = '10px Arial, sans-serif';
+                ctx.fillText(point.integration.version + ' - ' + point.integration.description, point.x, y + 72);
+            });
+            
+            ctx.fillStyle = '#a0aec0';
+            ctx.font = '11px Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('Generated: ' + new Date().toLocaleDateString(), baseWidth - 60, baseHeight - 20);
+            
+            return canvas;
+        }
+
+        function downloadImage(scale) {
+            const canvas = drawDiagram(scale);
+            const link = document.createElement('a');
+            const quality = scale === 2 ? ' (High Res)' : '';
+            link.download = 'SID-Integrations' + quality + '-' + Date.now() + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        window.onload = function() {
+            const container = document.getElementById('canvasContainer');
+            container.innerHTML = '';
+            container.appendChild(drawDiagram(1));
+        };
+    </script>
+</body>
+</html>

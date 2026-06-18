@@ -1,0 +1,101 @@
+<svg width="800" height="1000" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="white"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="bold">Student Information Dashboard - DFD</text>
+  
+  <!-- Level 0 - Context Diagram -->
+  <text x="400" y="70" text-anchor="middle" font-size="16" font-weight="bold">LEVEL 0 - CONTEXT DIAGRAM</text>
+  
+  <!-- External Entities -->
+  <rect x="50" y="100" width="120" height="50" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+  <text x="110" y="130" text-anchor="middle" font-size="12">Manager</text>
+  
+  <rect x="630" y="100" width="120" height="50" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+  <text x="690" y="130" text-anchor="middle" font-size="12">Guardian</text>
+  
+  <rect x="340" y="200" width="120" height="80" fill="#1976d2" stroke="#0d47a1" stroke-width="2"/>
+  <text x="400" y="245" text-anchor="middle" font-size="12" fill="white">Student Info Dashboard System</text>
+  
+  <!-- Arrowhead marker -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <!-- Data Flows -->
+  <line x1="170" y1="125" x2="340" y2="140" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="250" y="115" text-anchor="middle" font-size="10">login credentials</text>
+  
+  <line x1="460" y1="140" x2="630" y2="125" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="540" y="135" text-anchor="middle" font-size="10">student data</text>
+  
+  <!-- Level 1 Title -->
+  <text x="400" y="320" text-anchor="middle" font-size="16" font-weight="bold">LEVEL 1 - MAIN PROCESSES</text>
+  
+  <!-- Processes -->
+  <rect x="50" y="350" width="100" height="40" fill="#ffecb3" stroke="#ff8f00" stroke-width="2"/>
+  <text x="100" y="373" text-anchor="middle" font-size="10">P1: Login Auth</text>
+  
+  <rect x="170" y="350" width="100" height="40" fill="#ffecb3" stroke="#ff8f00" stroke-width="2"/>
+  <text x="220" y="373" text-anchor="middle" font-size="10">P2: Dashboard</text>
+  
+  <rect x="290" y="350" width="100" height="40" fill="#ffecb3" stroke="#ff8f00" stroke-width="2"/>
+  <text x="340" y="373" text-anchor="middle" font-size="10">P3: Students</text>
+  
+  <rect x="410" y="350" width="100" height="40" fill="#ffecb3" stroke="#ff8f00" stroke-width="2"/>
+  <text x="460" y="373" text-anchor="middle" font-size="10">P4: Teachers</text>
+  
+  <rect x="530" y="350" width="100" height="40" fill="#ffecb3" stroke="#ff8f00" stroke-width="2"/>
+  <text x="580" y="373" text-anchor="middle" font-size="10">P5: Fees</text>
+  
+  <rect x="650" y="350" width="100" height="40" fill="#ffecb3" stroke="#ff8f00" stroke-width="2"/>
+  <text x="700" y="373" text-anchor="middle" font-size="10">P6: Exams</text>
+  
+  <rect x="50" y="420" width="100" height="40" fill="#ffecb3" stroke="#ff8f00" stroke-width="2"/>
+  <text x="100" y="443" text-anchor="middle" font-size="10">P7: Classes</text>
+  
+  <rect x="170" y="420" width="100" height="40" fill="#ffecb3" stroke="#ff8f00" stroke-width="2"/>
+  <text x="220" y="443" text-anchor="middle" font-size="10">P8: Reports</text>
+  
+  <!-- Data Stores -->
+  <rect x="50" y="500" width="100" height="50" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="100" y="528" text-anchor="middle" font-size="10">D1: Students</text>
+  
+  <rect x="170" y="500" width="100" height="50" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="220" y="528" text-anchor="middle" font-size="10">D2: Teachers</text>
+  
+  <rect x="290" y="500" width="100" height="50" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="340" y="528" text-anchor="middle" font-size="10">D3: Classes</text>
+  
+  <rect x="410" y="500" width="100" height="50" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="460" y="528" text-anchor="middle" font-size="10">D4: Fees</text>
+  
+  <rect x="530" y="500" width="100" height="50" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="580" y="528" text-anchor="middle" font-size="10">D5: Exams</text>
+  
+  <rect x="650" y="500" width="100" height="50" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="700" y="528" text-anchor="middle" font-size="10">D6: Announcements</text>
+  
+  <!-- Connections (dashed lines) -->
+  <line x1="100" y1="390" x2="100" y2="500" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="220" y1="390" x2="100" y2="500" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="340" y1="390" x2="340" y2="500" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="460" y1="390" x2="220" y2="500" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="580" y1="390" x2="460" y2="500" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="100" y1="460" x2="340" y2="500" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+  <line x1="220" y1="460" x2="580" y2="500" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+  
+  <!-- Legend -->
+  <text x="400" y="600" text-anchor="middle" font-size="14" font-weight="bold">LEGEND</text>
+  <rect x="100" y="620" width="120" height="40" fill="#e3f2fd" stroke="#1976d2"/>
+  <text x="160" y="645" text-anchor="middle" font-size="10">External Entity</text>
+  
+  <rect x="300" y="620" width="120" height="40" fill="#ffecb3" stroke="#ff8f00"/>
+  <text x="360" y="645" text-anchor="middle" font-size="10">Process</text>
+  
+  <rect x="500" y="620" width="120" height="40" fill="#c8e6c9" stroke="#2e7d32"/>
+  <text x="560" y="645" text-anchor="middle" font-size="10">Data Store</text>
+</svg>
